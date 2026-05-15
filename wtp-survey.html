@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang=en>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content=width=device-width,initial-scale=1>
+<title>Help shape ThinkMate pricing</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;background:#f5f7fa;color:#333;padding:40px 20px}
+.max{max-width:640px;margin:0 auto}
+h1{text-align:center;font-size:28px;margin-bottom:8px}
+p.subtitle{text-align:center;color:#666;margin-bottom:32px}
+.step{background:#fff;border-radius:12px;padding:24px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.step h2{font-size:18px;margin-bottom:16px}
+.step label{display:block;padding:10px 12px;margin:6px 0;background:#f8f9fb;border-radius:8px;cursor:pointer;transition:background .2s}
+.step label:hover{background:#eef1f7}
+.step input[type=radio],.step input[type=checkbox]{margin-right:8px;vertical-align:middle}
+.step input[type=text],.step textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:14px;margin-top:8px}
+.step textarea{height:60px;resize:vertical}
+.btn{display:block;width:100%;padding:14px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:600;cursor:pointer;margin-top:16px;text-align:center;text-decoration:none}
+.btn:hover{opacity:.92}
+.hidden{display:none}
+.thanks{text-align:center;padding:40px}
+.thanks h2{color:#667eea;margin-bottom:16px}
+.thanks p{color:#666;margin-bottom:8px}
+.progress{text-align:center;color:#999;font-size:13px;margin-bottom:16px}
+</style>
+</head>
+<body class=max>
+
+<div id=step1 class=step>
+<p class=progress>1 / 7</p>
+<h2>Who are you?</h2>
+<label><input type=radio name=parent_type value=homeschool_parent> Homeschool parent</label>
+<label><input type=radio name=parent_type value=grade_parent> Parent (public/private school)</label>
+<label><input type=radio name=parent_type value=other_parent> Other parent/guardian</label>
+<label><input type=radio name=parent_type value=educator> Educator/tutor</label>
+<label><input type=radio name=parent_type value=other> Not a parent/educator, just curious</label>
+<a class=btn onclick=next(1)>Next</a>
+</div>
+
+<div id=step2 class=step hidden>
+<p class=progress>2 / 7</p>
+<h2>How old is the child you're asking about?</h2>
+<label><input type=radio name=age_range value=6-7> 6-7 years old</label>
+<label><input type=radio name=age_range value=8-9> 8-9 years old</label>
+<label><input type=radio name=age_range value=10-11> 10-11 years old</label>
+<label><input type=radio name=age_range value=12+> 12+ years old</label>
+<a class=btn onclick=next(2)>Next</a>
+</div>
+
+<div id=step3 class=step hidden>
+<p class=progress>3 / 7</p>
+<h2>How much do you currently spend on tutoring each month?</h2>
+<label><input type=radio name=monthly_spend value=0> $0 (no tutoring)</label>
+<label><input type=radio name=monthly_spend value=0-20> $0 - $20/month</label>
+<label><input type=radio name=monthly_spend value=20-50> $20 - $50/month</label>
+<label><input type=radio name=monthly_spend value=50-100> $50 - $100/month</label>
+<label><input type=radio name=monthly_spend value=100+> $100+/month</label>
+<a class=btn onclick=next(3)>Next</a>
+</div>
+
+<div id=step4 class=step hidden>
+<p class=progress>4 / 7</p>
+<h2>What's a fair one-time price for an AI tutoring tool that adapts to your child?</h2>
+<label><input type=radio name=wtp_price value=4.99> $4.99</label>
+<label><input type=radio name=wtp_price value=7.99> $7.99</label>
+<label><input type=radio name=wtp_price value=9.99> $9.99</label>
+<label><input type=radio name=wtp_price value=12.99> $12.99</label>
+<label><input type=radio name=wtp_price value=14.99> $14.99</label>
+<label><input type=radio name=wtp_price value=19.99> $19.99</label>
+<a class=btn onclick=next(4)>Next</a>
+</div>
+
+<div id=step5 class=step hidden>
+<p class=progress>5 / 7</p>
+<h2>Which pricing model would you prefer?</h2>
+<label><input type=radio name=pricing_model value=one_time> One-time payment</label>
+<label><input type=radio name=pricing_model value=monthly> Monthly subscription</label>
+<label><input type=radio name=pricing_model value=freemium> Freemium (free basic, pay for advanced)</label>
+<label><input type=radio name=pricing_model value=no_pref> No preference</label>
+<a class=btn onclick=next(5)>Next</a>
+</div>
+
+<div id=step6 class=step hidden>
+<p class=progress>6 / 7</p>
+<h2>Have you used any of these before?</h2>
+<label><input type=checkbox name=competitors value=Khan_Academy> Khan Academy</label>
+<label><input type=checkbox name=competitors value=Outschool> Outschool</label>
+<label><input type=checkbox name=competitors value=Kumon> Kumon</label>
+<label><input type=checkbox name=competitors value=ABCMouse> ABCmouse</label>
+<label><input type=checkbox name=competitors value=live_tutor> Live online tutor</label>
+<label><input type=checkbox name=competitors value=none> None of the above</label>
+<a class=btn onclick=next(6)>Next</a>
+</div>
+
+<div id=step7 class=step hidden>
+<p class=progress>7 / 7</p>
+<h2>What's the biggest pain point you've had with tutoring tools?</h2>
+<textarea name=pain_point placeholder=They were too expensive... or my kid hated them... or they didn't adapt...></textarea>
+<br><br>
+<input type=text name=email placeholder=Your email (optional — only if you want results)>
+<br>
+<a class=btn onclick=submitForm()>Submit</a>
+</div>
+
+<div id=thanks class=thanks hidden>
+<h2>Thank you! 🎉</h2>
+<p>Your feedback helps us build the right tool at the right price.</p>
+<p>Want to try ThinkMate first?</p>
+<a class=btn href=https://44a37d23.ai-tutor-mvp.pages.dev target=_blank>Try ThinkMate Free Trial</a>
+<p style=margin-top:24px;font-size:13px;color:#999>If you know other parents who'd care about this, share the link.</p>
+</div>
+
+<script>
+function next(n){
+  let radios=document.querySelector('#step'+n+' input:checked');
+  if(!radios){alert('Please select an option');return}
+  document.getElementById('step'+n).classList.add('hidden');
+  document.getElementById('step'+(n+1)).classList.remove('hidden');
+}
+function submitForm(){
+  let form=document.querySelector('#step7');
+  let data=new FormData(form);
+  let obj={};
+  for(let[k,v]of data.entries()){
+    if(obj[k]){if(Array.isArray(obj[k]))obj[k].push(v);else obj[k]=[obj[k],v];}
+    else obj[k]=v;
+  }
+  fetch('https://formspree.io/f/mqavjkwo',{
+    method:'POST',
+    body:JSON.stringify(obj),
+    headers:{'Content-Type':'application/json'}
+  }).then(()=>{
+    document.getElementById('step7').classList.add('hidden');
+    document.getElementById('thanks').classList.remove('hidden');
+  }).catch(()=>{
+    document.getElementById('step7').classList.add('hidden');
+    document.getElementById('thanks').classList.remove('hidden');
+  });
+}
+</script>
+</body>
+</html>
